@@ -1,0 +1,51 @@
+<!doctype html><meta charset=utf-8><title>AoC 2026 Day 10</title><style>body{max-width:76ch;margin:3em auto;padding:1em;font:18px/1.55 system-ui}pre,code{background:#eee}pre{padding:1em;overflow:auto}em{font-weight:bold;color:#963600}</style><article class="day-desc"><h2>--- Day 10: Icy Expanse ---</h2><p>The train comes to rest alongside a large frozen lake. The thick layer of ice makes the lakebed an ideal location for harvesting <em>time crystals</em>, which are absolutely critical for... actually, nobody seems to know what they're for. But you apparently need a lot of them.</p>
+<p>The time crystals are harvested by groups of robots; to prevent interference, each group of robots is isolated from the others. Before time crystals can be safely collected from a particular group of robots, all of the robots need to be <em>simultaneously safe</em> in specially-shielded shelters.</p>
+<p>Each robot's area is mildly labyrinthian; after hearing stories of your adventures on <a href="https://adventofcode.com/2019/day/18">Neptune</a>, the Elves have asked if you can help <em>navigate the robots to safety</em>. They would like to minimize the amount of time that the delicate harvesting operations are disrupted.</p>
+<p>Fortunately, the Elves already have a complete map of the region managed by each group of robots (your puzzle input). Regions are separated by blank lines; each region consists of <em>paths</em> (<code>.</code>), <em>crystals</em> (<code>#</code>), <em>robots</em> (<code>@</code>), and <em>shelters</em> (<code>S</code>). (Robots are shown in their starting position; each robot starts on a path tile.) For example:</p>
+<pre><code>###################
+#<em>@</em>#...#<em>@</em>....#<em>@</em>....#
+#.#.#.#.###.#.#####
+#...#.#.#.#.#.#...#
+#.#####.#.#.#.#.#.#
+#....<em>S</em>#...#<em>S</em>#...#<em>S</em>#
+###################
+
+#########################
+#<em>@</em>..#.#<em>@</em>....#<em>@</em>..#.#<em>@</em>....#
+#.###.#.#####.#.#.#####.#
+#.....#.#...#.#.#.#.#...#
+#####.#.#.###.###.#.#.###
+#....<em>S</em>#....<em>S</em>#....<em>S</em>#....<em>S</em>#
+#########################
+
+#########################
+#<em>@</em>..#...#<em>@</em>....#.#<em>@</em>......#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....<em>S</em>#.....#<em>S</em>#...#..<em>S</em>#
+#########################
+</code></pre>
+<p>As many times as you need to, you can send any single robot an <em>instruction</em> to move up, down, left, or right. For each region, you need to determine the <em>fewest instructions</em> required to move all robots onto a shelter. Robots may only occupy paths or shelters; they will never move onto crystals, as doing so would disrupt them. Two robots may not simultaneously occupy the same path or shelter.</p>
+<p>Consider the first region in the above example:</p>
+<pre><code>###################
+#<em>@</em>#...#<em>@</em>....#<em>@</em>....#
+#.#.#.#.###.#.#####
+#...#.#.#.#.#.#...#
+#.#####.#.#.#.#.#.#
+#....<em>S</em>#...#<em>S</em>#...#<em>S</em>#
+###################
+</code></pre>
+<p>This region contains three robots and three shelters. The fewest instructions required to place all three robots in separate shelters is <code><em>28</em></code>; one way to do this is:</p>
+<ul>
+<li>The leftmost robot can move to a shelter in <code>8</code> instructions: <code>DDDDRRRR</code></li>
+<li>The middle robot can move to a shelter in <code>8</code> instructions: <code>RRRRDDDD</code></li>
+<li>The last robot can move to a shelter in <code>12</code> instructions: <code>DDDDRRUURRDD</code></li>
+</ul>
+<p>The second region contains four robots. The fewest instructions required to place all four robots in shelters is <code><em>36</em></code>.</p>
+<p>The third region contains three robots. The fewest instructions required to place all three robots in shelters is <code><em>48</em></code>.</p>
+<p>Due to issues with signal interference, the Elves need to know what you get if you <em>multiply together</em> the minimum instructions required for each region. In this example, this product is 28 * 36 * 48 = <code><em>48384</em></code>.</p>
+<p>For each region, determine the minimum number of instructions required to move every robot in that region into its own shelter. <em>What do you get if you multiply these values together?</em></p>
+</article><article><h2>Part Two (paraphrased)</h2><p>Within each region, a single instruction now goes to every robot simultaneously. Choose one direction per instruction. Each robot moves one tile in that direction unless a crystal blocks it, in which case that robot stays put. A robot on a shelter still responds to subsequent commands.</p><p>Find the shortest sequence that leaves every robot on a separate shelter at the same time. Multiply the minimum sequence lengths across regions. For the three regions above the lengths are 21, 16 and 34, giving 11424.</p></article>
