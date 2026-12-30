@@ -1,0 +1,15 @@
+Day 1   558775350   85599756
+Day 2   3798   6313
+Day 3   267   893
+Day 4   7924   1872
+Day 5   27045   40365486
+Day 6   1298   44,57
+Day 7   13156,13841   18726,13976
+Day 8   nqjbhnscjqmhnqjb   scjjqnhmqsjbhmqs
+Day 9   7906715229   8701865606
+Day 10   38536363008   893501280
+Day 11   49492139   190619905590320
+Day 12   960252079582618
+
+Columns are Part 1 then Part 2. Day 12 has one numeric answer.
+Days 1–6 and Part 1 of Days 7–9 were accepted by AoC. Remaining answers were calculated offline and have not been submitted.
